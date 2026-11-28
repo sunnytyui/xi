@@ -117,7 +117,23 @@ html,body{width:100%;overflow-x:hidden!important}
 }
 </style>
 </head>
-<body><script id="early-dark">try{if(localStorage.getItem('xyfy_dark')==='1')document.documentElement.classList.add('dark');}catch(e){}</script><div id="loadingScreen">
+<body><script id="xy-cache-loader">(function(){var st={img:0,js:0,mp:0},bar,pc;
+function up(){var c=st.img+st.js+st.mp,p=Math.round(c/3*100);bar.style.width=p+'%';pc.textContent='缓存资源 '+p+'%';if(c>=3){bar.style.width='100%';pc.textContent='缓存完成';}}
+function boot(){var d=document.getElementById('loadingScreen')||document.body;if(!d){return;}
+var w=document.createElement('div');w.style.cssText='position:absolute;left:50%;bottom:16%;transform:translateX(-50%);width:min(320px,72vw);text-align:center;font:12px/1.7 sans-serif;color:#5b7a9d';
+var info=document.createElement('div');try{var n=parseInt(localStorage.getItem('xyfy_visits')||'0',10)+1,t=localStorage.getItem('xyfy_last')||'';localStorage.setItem('xyfy_visits',''+n);localStorage.setItem('xyfy_last',new Date().toLocaleString());info.textContent=t?('第'+n+'次来访 · 上次: '+t):'欢迎首次来访';}catch(e){info.textContent='欢迎';}
+var tr=document.createElement('div');tr.style.cssText='height:6px;border-radius:3px;background:rgba(120,160,200,.25);overflow:hidden;margin:5px 0 3px';
+bar=document.createElement('div');bar.style.cssText='height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#7ee0ff,#3a9ad9);transition:width .3s';tr.appendChild(bar);
+pc=document.createElement('div');pc.textContent='缓存资源 0%';w.appendChild(info);w.appendChild(tr);w.appendChild(pc);d.appendChild(w);
+try{var im=new Image();im.onload=function(){st.img=1;up();};im.onerror=function(){st.img=1;up();};im.src='fish.png';}catch(e){st.img=1;up();}
+var sl=document.getElementsByTagName('script'),hit=null;for(var i=0;i<sl.length;i++){if(sl[i].src&&sl[i].src.indexOf('audio.js')>=0){hit=sl[i];break;}}
+if(hit){hit.addEventListener('load',function(){st.js=1;up();});hit.addEventListener('error',function(){st.js=1;up();});}else{st.js=1;up();}
+setTimeout(function(){if(!st.js){st.js=1;up();}},5000);
+var iv=setInterval(function(){try{if(window.au&&window.au.readyState>=3){clearInterval(iv);if(!st.mp){st.mp=1;up();}}}catch(e){}},250);
+setTimeout(function(){if(!st.mp){clearInterval(iv);st.mp=1;up();}},8000);
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',boot);}else{boot();}
+})();</script><script id="early-dark">try{if(localStorage.getItem('xyfy_dark')==='1')document.documentElement.classList.add('dark');}catch(e){}</script><div id="loadingScreen">
   <div class="ls-ocean"><span class="ls-b1"></span><span class="ls-b2"></span><span class="ls-b3"></span><span class="ls-b4"></span><span class="ls-b5"></span><span class="ls-b6"></span></div>
   <div class="ls-title">曦月肥鱼网</div>
   <div class="ls-sub">潜入深海...</div>
